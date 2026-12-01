@@ -1,0 +1,19 @@
+server:
+ port: 8081
+spring:
+ application:
+  name: emp-service
+ datasource:
+  url: jdbc:mysql://localhost:3306/springdb
+  username: root
+  password: P@ssword
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
