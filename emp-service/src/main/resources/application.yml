@@ -7,6 +7,8 @@ spring:
   url: jdbc:mysql://localhost:3306/springdb
   username: root
   password: P@ssword
+ jpa:
+    show-sql: true
 
 management:
   endpoints:
@@ -16,4 +18,10 @@ management:
   endpoint:
     health:
       show-details: always
+logging:
+  file:
+    name: applogs.log
+  level:
+    '[org.springframework]': error
+    '[com.demo.spring]': trace
 
