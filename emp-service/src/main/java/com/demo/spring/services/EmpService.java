@@ -3,6 +3,8 @@ package com.demo.spring.services;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.demo.spring.entities.Emp;
@@ -19,7 +21,7 @@ public class EmpService {
 		this.empRepository = empRepository;
 	}
 	
-	
+	@Cacheable(value = "employees",key = "#id")
 	public Emp findByEmpId(Integer id) {
 		
 		Optional<Emp> empOp=empRepository.findById(id);
@@ -31,10 +33,12 @@ public class EmpService {
 		}
 	}
 	
+	@Cacheable(value = "employeeList")
 	public List<Emp> getEmpList(){
 		return empRepository.findAll();
 	}
 	
+	@CachePut(value="employees",key="#e.empNo")
 	public Emp save(Emp e) {
 		
 		if(empRepository.existsById(e.getEmpNo())) {

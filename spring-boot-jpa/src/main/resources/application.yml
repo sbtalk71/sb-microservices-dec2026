@@ -7,3 +7,5 @@ spring:
   password: P@ssword
  jpa:
     show-sql: true
+ cache:
+   type: simple
