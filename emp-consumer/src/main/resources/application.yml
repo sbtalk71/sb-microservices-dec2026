@@ -1,0 +1,10 @@
+spring:
+ application:
+  name: emp-consumer
+ activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
+ jms:
+    listener:
+      min-concurrency: 2
