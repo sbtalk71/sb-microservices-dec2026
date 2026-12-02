@@ -1,0 +1,10 @@
+server:
+ port: 8181
+spring:
+ application:
+  name: hr-service
+
+hr:
+ base:
+  url: http://localhost:8081/emp
+
