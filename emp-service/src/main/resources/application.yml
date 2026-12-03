@@ -6,9 +6,9 @@ spring:
  profiles:
     active: default
  datasource:
-  url: jdbc:mysql://localhost:3306/springdb
-  username: root
-  password: P@ssword
+  url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/springdb
+  username: ${DB_USER:root}
+  password: ${DB_PASSWORD:P@ssword}
  jpa:
     show-sql: true
  cache:
@@ -34,6 +34,7 @@ management:
       enabled: true
       zipkin:
         enabled: true
+        endpoint: http://${ZIPKIN_HOST:localhost}:9411/api/v2/spans
     sampling:
       probability: 1.0
 logging:
