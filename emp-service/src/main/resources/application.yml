@@ -22,10 +22,25 @@ management:
   endpoint:
     health:
       show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  observations:
+    annotations:
+      enabled: true
+  tracing:
+    export:
+      enabled: true
+      zipkin:
+        enabled: true
+    sampling:
+      probability: 1.0
 logging:
   file:
     name: applogs.log
   level:
     '[org.springframework]': error
     '[com.demo.spring]': trace
+    '[io.micrometer]': trace
 

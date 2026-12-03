@@ -1,0 +1,55 @@
+server:
+ port: 8081
+spring:
+ application:
+  name: emp-service-vault
+ profiles:
+    active: default
+ datasource:
+  url: jdbc:mysql://localhost:3306/springdb
+  username: ${db.username}
+  password: ${db.password}
+ jpa:
+    show-sql: true
+ cache:
+  type: simple
+ config:
+    import: vault://
+ cloud:
+  vault:
+    uri: http://127.0.0.1:8200
+    authentication: TOKEN
+    token: root
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  observations:
+    annotations:
+      enabled: true
+  tracing:
+    baggage:
+      enabled: true
+    export:
+      enabled: true
+      zipkin:
+        enabled: true
+    sampling:
+      probability: 1.0
+logging:
+  file:
+    name: applogs.log
+  level:
+    '[org.springframework]': info
+    '[com.demo.spring]': info
+    '[io.micrometer]': trace
+

@@ -9,6 +9,8 @@ import org.springframework.web.client.RestClient.Builder;
 
 import com.demo.spring.entities.Emp;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+
 @Service
 public class HrService {
 
@@ -20,6 +22,8 @@ public class HrService {
 	
 	@Value("${hr.base.url}")
 	private String baseUrl;
+	
+	@CircuitBreaker(name="hr-service-cb", fallbackMethod = "getEmpDetailsFallback")
 	public Emp getEmpDetails(Integer id) {
 		
 		ResponseEntity<Emp> responseEntity=this.clientBuilder.build()
@@ -31,4 +35,8 @@ public class HrService {
 		return responseEntity.getBody();
 	}
 	
+	public Emp getEmpDetailsFallback(Throwable t) {
+		
+		return new Emp(0, "Service down", "Service down", 0.0);
+	}
 }

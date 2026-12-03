@@ -12,6 +12,8 @@ import com.demo.spring.exceptions.EmpExistsException;
 import com.demo.spring.exceptions.EmpNotFoundException;
 import com.demo.spring.repositories.EmpRepository;
 
+import io.micrometer.observation.annotation.Observed;
+
 @Service
 public class EmpService {
 
@@ -22,6 +24,7 @@ public class EmpService {
 	}
 	
 	@Cacheable(value = "employees",key = "#id")
+	@Observed(name="find.emp.one")
 	public Emp findByEmpId(Integer id) {
 		
 		Optional<Emp> empOp=empRepository.findById(id);
@@ -34,6 +37,7 @@ public class EmpService {
 	}
 	
 	@Cacheable(value = "employeeList")
+	@Observed(name="find.emp.all")
 	public List<Emp> getEmpList(){
 		return empRepository.findAll();
 	}
