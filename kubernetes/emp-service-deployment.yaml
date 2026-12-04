@@ -25,15 +25,10 @@ spec:
     spec:
       containers:
       - name: emp-service
-        image: sbtalk71/emp-service:v2
+        image: sbtalk71/emp-service:3.0
         imagePullPolicy: IfNotPresent
         
         env:
-        - name: DATABASE
-          valueFrom:
-            configMapKeyRef:
-              key: DB_NAME
-              name: emp-service-config
         - name: DB_HOST
           valueFrom:
             configMapKeyRef:

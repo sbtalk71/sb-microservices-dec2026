@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: hr-service
+  name: hr-service
+  namespace: default
+  
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: hr-service
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+       labels:
+        app: hr-service
+    spec:
+      containers:
+      - image: sbtalk71/hr-service:1.0
+        imagePullPolicy: IfNotPresent
+        name: hr-service
+        env:
+          - name: EMP_SERVICE_URL
+            value: http://emp-service:8081/emp
+      restartPolicy: Always
+      
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: hr-service
+  name: hr-service
+  namespace: default
+  
+spec:
+  
+  ports:
+  - port: 8181
+    protocol: TCP
+    targetPort: 8181
+  selector:
+    app: hr-service
+  sessionAffinity: None
+  type: LoadBalancer
